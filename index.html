@@ -9,6 +9,25 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0d1018">
   <title>Omar Mohamed | Full Stack .NET &amp; React Developer</title>
+  <link rel="canonical" href="https://omardiv.github.io/portfolio/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Omar Mohamed">
+  <meta property="og:title" content="Omar Mohamed | Full Stack .NET &amp; React Developer">
+  <meta property="og:description" content="I design clean architectures, well-modeled databases, and event-driven backends with ASP.NET Core, DDD, CQRS and RabbitMQ.">
+  <meta property="og:url" content="https://omardiv.github.io/portfolio/">
+  <meta property="og:image" content="https://omardiv.github.io/portfolio/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Omar Mohamed — Full Stack .NET Developer">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Omar Mohamed | Full Stack .NET &amp; React Developer">
+  <meta name="twitter:description" content="Clean architectures, well-modeled databases, and event-driven backends with ASP.NET Core, DDD, CQRS and RabbitMQ.">
+  <meta name="twitter:image" content="https://omardiv.github.io/portfolio/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +52,7 @@
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
+  <canvas class="bg-fx" id="bg-fx" aria-hidden="true"></canvas>
 
   <div class="content-wrapper">
 
@@ -43,8 +63,8 @@
           <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
               <linearGradient id="gradNav" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:var(--accent)"/>
-                <stop offset="100%" style="stop-color:var(--accent-2)"/>
+                <stop offset="0%" class="grad-a"/>
+                <stop offset="100%" class="grad-b"/>
               </linearGradient>
             </defs>
             <polygon points="60,6 108,33 108,87 60,114 12,87 12,33" fill="none" stroke="url(#gradNav)" stroke-width="7"/>
@@ -56,6 +76,7 @@
         <ul class="nav-links" id="nav-links">
           <li><a href="#about">About</a></li>
           <li><a href="#design">Design</a></li>
+          <li><a href="#systems">Systems</a></li>
           <li><a href="#database">Database</a></li>
           <li><a href="#experience">Work</a></li>
           <li><a href="#projects">Projects</a></li>
@@ -158,14 +179,11 @@
           </div>
 
           <div class="card reveal">
-            <h3 style="font-size:1.05rem;margin-bottom:18px;">How I work</h3>
+            <h3 class="card-h mb-18">How I work</h3>
             <ul class="principles">
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Why before what.</strong> I start from the business goal, not the framework.</span></li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Speak the business language.</strong> One <em>ubiquitous language</em> shared with domain experts — class names, methods and endpoints mirror their vocabulary.</span></li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Model the domain first.</strong> Bounded contexts, aggregates and invariants before any endpoint or table.</span></li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Design the data before the API.</strong> The schema is the contract everything else bends around.</span></li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Keep concerns separated.</strong> Clean layers, explicit dependencies, nothing leaking across boundaries.</span></li>
-              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Measure, then optimize.</strong> Fix N+1s and hot paths with evidence, not guesswork.</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Why before what.</strong> I start from the business goal, not the framework — one <em>ubiquitous language</em> shared with domain experts, mirrored in class names, methods and endpoints.</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Model first, then build.</strong> Bounded contexts, aggregates and the schema are designed before any endpoint — the data is the contract everything bends around.</span></li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Separated and measured.</strong> Clean layers with explicit dependencies, and optimizations driven by evidence — fix N+1s and hot paths, not guesses.</span></li>
             </ul>
           </div>
         </div>
@@ -202,7 +220,7 @@
                 <text class="layer-label" x="180" y="186" text-anchor="middle">Domain</text>
               </g>
             </svg>
-            <p class="mono" style="font-size:.72rem;color:var(--faint);text-align:center;margin-top:12px;">dependencies point inward →</p>
+            <p class="mono diagram-caption">dependencies point inward →</p>
           </div>
 
           <ul class="legend reveal" id="onion-legend">
@@ -225,80 +243,42 @@
           </ul>
         </div>
 
-        <div class="principle-chips reveal">
-          <span class="chip">Clean Architecture</span>
-          <span class="chip">Domain-Driven Design</span>
-          <span class="chip">Modular Monolith</span>
-          <span class="chip">Vertical Slice Architecture</span>
-          <span class="chip">CQRS (MediatR)</span>
-          <span class="chip">SOLID</span>
-          <span class="chip">Result Pattern</span>
-          <span class="chip">Repository + Unit of Work</span>
-          <span class="chip">Outbox Pattern</span>
-          <span class="chip">Design Patterns</span>
-          <span class="chip">Dependency Injection</span>
-        </div>
-
         <!-- Domain-Driven Design block -->
-        <div class="ddd-block reveal" style="margin-top:26px;">
+        <div class="ddd-block reveal mt-26">
           <div class="ddd-head">
-            <h3 style="font-size:1.1rem;"><i class="fa-solid fa-diagram-project" aria-hidden="true" style="color:var(--accent-2);margin-right:8px;"></i> Domain-Driven Design — how I model business in code</h3>
-            <p class="muted" style="font-size:.92rem;margin-top:8px;max-width:68ch;">
-              DDD for me isn't a buzzword — it's the discipline of translating the business into code. I keep the model honest by
-              giving every concept one name, protecting its invariants, and letting behavior live where the data lives.
+            <h3 class="ddd-h"><i class="fa-solid fa-diagram-project ddd-icon" aria-hidden="true"></i> Domain-Driven Design — modeling business in code</h3>
+            <p class="muted sub-lead maxw-68">
+              DDD is how I translate the business into code — one name per concept, invariants protected,
+              and behavior living where the data lives.
             </p>
           </div>
-          <div class="grid-2" style="margin-top:18px;">
+          <div class="grid-2 mt-18">
             <div class="card">
               <h3 class="ddd-title">Strategic DDD</h3>
-              <p class="muted" style="font-size:.88rem;margin-bottom:14px;">The big-picture patterns that keep complexity under control as the system grows.</p>
+              <p class="muted sub-lead-sm">Patterns that keep complexity under control as the system grows.</p>
               <ul class="ddd-list">
-                <li><span class="ddd-key">Bounded Contexts</span><span class="ddd-val">I carve the domain along natural seams — each context owns its model and speaks its own language.</span></li>
-                <li><span class="ddd-key">Ubiquitous Language</span><span class="ddd-val">One shared vocabulary between the team and stakeholders — the same words in code, tests, docs and conversations.</span></li>
-                <li><span class="ddd-key">Context Mapping</span><span class="ddd-val">I define how contexts integrate (partnership, ACL, shared kernel) so dependencies are explicit, not accidental.</span></li>
-                <li><span class="ddd-key">Aggregate Boundaries</span><span class="ddd-val">Consistency boundaries chosen by business invariants — never by table structure alone.</span></li>
+                <li><span class="ddd-key">Bounded Contexts</span><span class="ddd-val">Each context owns its own model and language.</span></li>
+                <li><span class="ddd-key">Ubiquitous Language</span><span class="ddd-val">The same words in code, tests, docs and conversation.</span></li>
+                <li><span class="ddd-key">Context Mapping</span><span class="ddd-val">Explicit integrations — partnership, ACL, shared kernel.</span></li>
+                <li><span class="ddd-key">Aggregate Boundaries</span><span class="ddd-val">Consistency boundaries chosen by business invariants, not tables.</span></li>
               </ul>
             </div>
             <div class="card">
               <h3 class="ddd-title">Tactical DDD</h3>
-              <p class="muted" style="font-size:.88rem;margin-bottom:14px;">The building blocks I use to express the model inside each bounded context.</p>
+              <p class="muted sub-lead-sm">The building blocks that express the model inside a context.</p>
               <ul class="ddd-list">
-                <li><span class="ddd-key">Entities &amp; Value Objects</span><span class="ddd-val">Identity-bearing objects vs. immutable, equality-by-value concepts — chosen to match the business rule.</span></li>
-                <li><span class="ddd-key">Rich Domain Model</span><span class="ddd-val">Behavior lives on the aggregate; anemic setters are an anti-pattern I actively avoid.</span></li>
-                <li><span class="ddd-key">Domain Services</span><span class="ddd-val">For logic that genuinely spans multiple aggregates, not as a dumping ground for orphan procedures.</span></li>
-                <li><span class="ddd-key">Domain Events</span><span class="ddd-val">Facts the model raises — decoupling, auditability, and side effects that run outside the transaction via the Outbox.</span></li>
+                <li><span class="ddd-key">Entities &amp; Value Objects</span><span class="ddd-val">Identity vs. immutable, equality-by-value concepts.</span></li>
+                <li><span class="ddd-key">Rich Domain Model</span><span class="ddd-val">Behavior on the aggregate; no anemic setters.</span></li>
+                <li><span class="ddd-key">Domain Services</span><span class="ddd-val">Only for logic that spans aggregates.</span></li>
+                <li><span class="ddd-key">Domain Events</span><span class="ddd-val">Raised facts — decoupled side effects via the Outbox.</span></li>
               </ul>
             </div>
           </div>
-          <div class="ddd-code reveal" style="margin-top:18px;">
-            <span class="ddd-code-lang">csharp</span>
-<pre><code><span class="c-com">// The ubiquitous language, not framework jargon.</span>
-<span class="c-key">public sealed class</span> <span class="c-cls">Order</span> : <span class="c-cls">AggregateRoot</span>
-{
-    <span class="c-key">public</span> <span class="c-cls">OrderId</span> Id { <span class="c-key">get</span>; }
-    <span class="c-key">private readonly</span> <span class="c-cls">List</span>&lt;<span class="c-cls">OrderItem</span>&gt; _items = <span class="c-key">new</span>();
-
-    <span class="c-key">private</span> <span class="c-cls">Order</span>() { }  <span class="c-com">// EF core only</span>
-
-    <span class="c-key">public</span> <span class="c-cls">Order</span>(<span class="c-cls">CustomerId</span> customer)
-    {
-        Id = <span class="c-cls">OrderId</span>.<span class="c-met">New</span>();
-        <span class="c-met">Raise</span>(<span class="c-key">new</span> <span class="c-cls">OrderPlaced</span>(Id, customer));
-    }
-
-    <span class="c-key">public</span> <span class="c-key">void</span> <span class="c-met">AddItem</span>(<span class="c-cls">ProductId</span> product, <span class="c-cls">Money</span> price, <span class="c-key">int</span> qty)
-    {
-        <span class="c-key">if</span> (qty &lt;= 0)
-            <span class="c-key">throw new</span> <span class="c-cls">InvalidQuantityException</span>(qty); <span class="c-com">// invariant</span>
-        _items.<span class="c-met">Add</span>(<span class="c-key">new</span> <span class="c-cls">OrderItem</span>(product, price, qty));
-    }
-}</code></pre>
-          </div>
         </div>
 
-        <div class="card reveal" style="margin-top:26px;">
-          <h3 style="font-size:1.05rem;">Reliable events — the Outbox pattern</h3>
-          <p class="muted" style="font-size:.92rem;margin-top:8px;margin-bottom:22px;">
+        <div class="card reveal mt-26">
+          <h3 class="card-h">Reliable events — the Outbox pattern</h3>
+          <p class="muted sub-lead mb-22">
             The hard part of event-driven systems is writing to the database and the broker atomically. Here's how I remove that dual-write risk.
           </p>
           <div class="flow">
@@ -311,10 +291,138 @@
         </div>
       </section>
 
+      <!-- ================= SYSTEM DESIGN ================= -->
+      <section class="section" id="systems">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 — System Design</span>
+          <h2 class="section-title">Designing systems that scale without falling over.</h2>
+          <p class="section-desc">
+            Code design keeps one service clean; system design keeps many of them working together under load.
+            I reason in trade-offs — scaling, caching, consistency, messaging and resilience — and pick the
+            simplest thing that actually meets the requirement.
+          </p>
+        </div>
+
+        <div class="diagram-layout sd-layout">
+          <div class="diagram-frame reveal">
+            <svg class="sd" id="sd-diagram" viewBox="0 0 660 420" role="img" aria-label="System design: clients reach a gateway, which routes to stateless services backed by a cache, a message broker and a database">
+              <defs>
+                <marker id="sdArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/>
+                </marker>
+              </defs>
+
+              <g class="conn" data-h="client gateway">
+                <line class="link" x1="112" y1="210" x2="137" y2="210" marker-end="url(#sdArrow)"/>
+                <line class="link-flow" x1="112" y1="210" x2="137" y2="210"/>
+              </g>
+              <g class="conn" data-h="gateway service">
+                <line class="link" x1="244" y1="210" x2="281" y2="210" marker-end="url(#sdArrow)"/>
+                <line class="link-flow" x1="244" y1="210" x2="281" y2="210"/>
+              </g>
+              <g class="conn" data-h="service cache">
+                <line class="link" x1="434" y1="158" x2="465" y2="76" marker-end="url(#sdArrow)"/>
+                <line class="link-flow" x1="434" y1="158" x2="465" y2="76"/>
+              </g>
+              <g class="conn" data-h="service broker">
+                <line class="link" x1="434" y1="205" x2="465" y2="205" marker-end="url(#sdArrow)"/>
+                <line class="link-flow" x1="434" y1="205" x2="465" y2="205"/>
+              </g>
+              <g class="conn" data-h="service database">
+                <line class="link" x1="434" y1="262" x2="465" y2="344" marker-end="url(#sdArrow)"/>
+                <line class="link-flow" x1="434" y1="262" x2="465" y2="344"/>
+              </g>
+
+              <g class="node" data-node="client">
+                <rect class="node-shape" x="8" y="170" width="104" height="80" rx="12"/>
+                <text class="node-label" x="60" y="206" text-anchor="middle">Client</text>
+                <text class="node-sub" x="60" y="224" text-anchor="middle">web / mobile</text>
+              </g>
+
+              <g class="node" data-node="gateway">
+                <rect class="node-shape" x="140" y="170" width="104" height="80" rx="12"/>
+                <text class="node-label" x="192" y="206" text-anchor="middle">Gateway</text>
+                <text class="node-sub" x="192" y="224" text-anchor="middle">route · limit</text>
+              </g>
+
+              <g class="node" data-node="service">
+                <rect class="node-shape" x="284" y="130" width="150" height="160" rx="14"/>
+                <text class="node-label" x="359" y="152" text-anchor="middle">Services</text>
+                <rect class="node-inner" x="300" y="166" width="118" height="30" rx="8"/>
+                <rect class="node-inner" x="300" y="202" width="118" height="30" rx="8"/>
+                <rect class="node-inner" x="300" y="238" width="118" height="30" rx="8"/>
+                <text class="node-sub" x="359" y="185" text-anchor="middle">instance</text>
+                <text class="node-sub" x="359" y="221" text-anchor="middle">instance</text>
+                <text class="node-sub" x="359" y="257" text-anchor="middle">instance</text>
+              </g>
+
+              <g class="node" data-node="cache">
+                <rect class="node-shape" x="468" y="20" width="180" height="72" rx="12"/>
+                <text class="node-label" x="558" y="52" text-anchor="middle">Cache</text>
+                <text class="node-sub" x="558" y="70" text-anchor="middle">Redis · invalidate</text>
+              </g>
+
+              <g class="node" data-node="broker">
+                <rect class="node-shape" x="468" y="174" width="180" height="72" rx="12"/>
+                <text class="node-label" x="558" y="206" text-anchor="middle">Broker</text>
+                <text class="node-sub" x="558" y="224" text-anchor="middle">RabbitMQ · at-least-once</text>
+              </g>
+
+              <g class="node" data-node="database">
+                <rect class="node-shape" x="468" y="328" width="180" height="72" rx="12"/>
+                <text class="node-label" x="558" y="360" text-anchor="middle">Database</text>
+                <text class="node-sub" x="558" y="378" text-anchor="middle">primary + replica</text>
+              </g>
+            </svg>
+            <p class="mono diagram-caption">hover a layer to trace the request path →</p>
+          </div>
+
+          <ul class="legend reveal" id="sd-legend">
+            <li data-key="edge">
+              <div class="legend-title">Edge &amp; Load Balancing</div>
+              <div class="legend-desc">Clients hit one entry point that routes, rate-limits and terminates TLS.</div>
+            </li>
+            <li data-key="compute">
+              <div class="legend-title">Stateless Services</div>
+              <div class="legend-desc">No session in memory — any instance can serve any request, so we scale horizontally.</div>
+            </li>
+            <li data-key="cache">
+              <div class="legend-title">Caching Layer</div>
+              <div class="legend-desc">Redis absorbs hot reads; the hard part is invalidation, not the lookup.</div>
+            </li>
+            <li data-key="data">
+              <div class="legend-title">Persistence &amp; Consistency</div>
+              <div class="legend-desc">Primary plus read replicas, chosen per query — with an honest consistency model.</div>
+            </li>
+            <li data-key="messaging">
+              <div class="legend-title">Async Messaging</div>
+              <div class="legend-desc">A broker decouples producers from consumers; at-least-once delivery demands idempotent handlers.</div>
+            </li>
+            <li data-key="resilience">
+              <div class="legend-title">Resilience &amp; Observability</div>
+              <div class="legend-desc">Timeouts, retries with backoff, circuit breakers — plus logs, metrics and traces to see what happens.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card reveal mt-26">
+          <h3 class="card-h">Everything is a trade-off</h3>
+          <p class="muted sub-lead mb-18">
+            There's no free lunch. I pick deliberately — and I can explain what each choice costs.
+          </p>
+          <ul class="ddd-list">
+            <li><span class="ddd-key">Consistency vs. Availability</span><span class="ddd-val">Strong consistency where money moves; eventual consistency where it doesn't.</span></li>
+            <li><span class="ddd-key">Cache vs. Freshness</span><span class="ddd-val">Faster reads bought with invalidation complexity and a stale window.</span></li>
+            <li><span class="ddd-key">Sync vs. Async</span><span class="ddd-val">A direct call is simple; a queue absorbs spikes and decouples failure.</span></li>
+            <li><span class="ddd-key">Monolith vs. Microservices</span><span class="ddd-val">Start with a modular monolith — split only when the seams are real.</span></li>
+          </ul>
+        </div>
+      </section>
+
       <!-- ================= DATABASE ================= -->
       <section class="section" id="database">
         <div class="section-head reveal">
-          <span class="eyebrow">03 — Database &amp; Data</span>
+          <span class="eyebrow">04 — Database &amp; Data</span>
           <h2 class="section-title">Data outlives code.</h2>
           <p class="section-desc">
             A schema is the one part of a system that's expensive to change later — so I treat it as a first-class design
@@ -422,7 +530,7 @@
           </div>
         </div>
 
-        <ul class="db-notes reveal" style="margin-top:34px;">
+        <ul class="db-notes reveal mt-34">
           <li>
             <span class="n-key">keys</span>
             <div><div class="n-title">Correct keys &amp; honest constraints</div>
@@ -454,7 +562,7 @@
       <!-- ================= EXPERIENCE ================= -->
       <section class="section" id="experience">
         <div class="section-head reveal">
-          <span class="eyebrow">04 — Experience</span>
+          <span class="eyebrow">05 — Experience</span>
           <h2 class="section-title">Where I've shipped.</h2>
         </div>
 
@@ -521,7 +629,7 @@
       <!-- ================= PROJECTS ================= -->
       <section class="section" id="projects">
         <div class="section-head reveal">
-          <span class="eyebrow">05 — Projects</span>
+          <span class="eyebrow">06 — Projects</span>
           <h2 class="section-title">Selected builds.</h2>
           <p class="section-desc">Systems I designed and built to push on architecture, data modeling, and reliability.</p>
         </div>
@@ -610,7 +718,7 @@
       <!-- ================= SKILLS ================= -->
       <section class="section" id="skills">
         <div class="section-head reveal">
-          <span class="eyebrow">06 — Skills</span>
+          <span class="eyebrow">07 — Skills</span>
           <h2 class="section-title">The toolkit.</h2>
         </div>
 
@@ -662,7 +770,7 @@
       <!-- ================= CERTIFICATIONS ================= -->
       <section class="section" id="certifications">
         <div class="section-head reveal">
-          <span class="eyebrow">07 — Certifications &amp; Courses</span>
+          <span class="eyebrow">08 — Certifications &amp; Courses</span>
           <h2 class="section-title">Fundamentals I invested in.</h2>
           <p class="section-desc">
             Beyond day-to-day work, I invest in depth across the stack — from computer-science foundations
@@ -731,7 +839,7 @@
       <!-- ================= CONTACT ================= -->
       <section class="section" id="contact">
         <div class="section-head reveal">
-          <span class="eyebrow">08 — Contact</span>
+          <span class="eyebrow">09 — Contact</span>
           <h2 class="section-title">Let's build something solid.</h2>
           <p class="section-desc">Open to full-stack .NET roles and interesting backend problems. The fastest way to reach me is email.</p>
         </div>
@@ -947,6 +1055,42 @@
         });
       }
 
+      /* ---------- System design diagram ---------- */
+      var sd = $('#sd-diagram');
+      if (sd) {
+        var sdNodes = $$('.sd .node');
+        var sdConns = $$('.sd .conn');
+        var sdLegend = $$('#sd-legend li');
+        var sdMap = {
+          edge: ['client', 'gateway'],
+          compute: ['service'],
+          cache: ['cache'],
+          data: ['database'],
+          messaging: ['broker'],
+          resilience: ['gateway', 'service', 'broker']
+        };
+        function setSd(active) {
+          var keys = active ? sdMap[active] : null;
+          sdNodes.forEach(function (n) {
+            n.classList.toggle('on', !!keys && keys.indexOf(n.getAttribute('data-node')) > -1);
+          });
+          sdConns.forEach(function (c) {
+            var ends = (c.getAttribute('data-h') || '').split(' ');
+            c.classList.toggle('on', !!keys && ends.some(function (n) { return keys.indexOf(n) > -1; }));
+          });
+          sd.classList.toggle('dim', !!keys);
+          sdLegend.forEach(function (li) { li.classList.toggle('on', li.getAttribute('data-key') === active); });
+        }
+        sdLegend.forEach(function (li) {
+          var key = li.getAttribute('data-key');
+          li.addEventListener('mouseenter', function () { setSd(key); });
+          li.addEventListener('mouseleave', function () { setSd(null); });
+          li.setAttribute('tabindex', '0');
+          li.addEventListener('focus', function () { setSd(key); });
+          li.addEventListener('blur', function () { setSd(null); });
+        });
+      }
+
       /* ---------- Contact form -> mailto ---------- */
       var form = $('#contact-form');
       form.addEventListener('submit', function (e) {
@@ -983,6 +1127,114 @@
       var y = $('#year');
       if (y) y.textContent = new Date().getFullYear();
     });
+
+    /* ---------- Animated background: meteor field ---------- */
+    (function () {
+      var canvas = document.getElementById('bg-fx');
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Palettes harmonised with the site's accent colours.
+      var PALS = {
+        dark:  { colors: ['#7aa8ff', '#5fd6c2', '#9d8cff', '#6ec1ff'], core: 'rgba(255,255,255,0.80)', streak: 0.62, head: 0.42 },
+        light: { colors: ['#2b5bd7', '#0e9384', '#6d5cf0', '#3b82f6'], core: null, streak: 0.55, head: 0.40 }
+      };
+      var pal = PALS.dark;
+      var W = 0, H = 0, DPR = 1;
+      var meteors = [], sparks = [], next = 300, raf = 0, last = 0;
+
+      function hexA(hex, a) {
+        var h = hex.replace('#', '');
+        if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+        var n = parseInt(h, 16);
+        return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+      }
+      function rand(a, b) { return a + Math.random() * (b - a); }
+      function pick() { return pal.colors[Math.floor(Math.random() * pal.colors.length)]; }
+      function syncPalette() {
+        pal = (document.documentElement.getAttribute('data-theme') === 'light') ? PALS.light : PALS.dark;
+      }
+
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+
+      function spawnMeteor(inside) {
+        var a = rand(0, Math.PI * 2);           // any direction
+        var dx = Math.cos(a), dy = Math.sin(a);
+        var sp = rand(150, 340);
+        var m = 70, x, y;
+        if (inside) {
+          x = rand(0, W); y = rand(0, H);
+        } else if (Math.abs(dx) >= Math.abs(dy)) {
+          x = dx > 0 ? -m : W + m; y = rand(-m, H + m);
+        } else {
+          y = dy > 0 ? -m : H + m; x = rand(-m, W + m);
+        }
+        meteors.push({ x: x, y: y, vx: dx * sp, vy: dy * sp, w: rand(1.2, 2.4), col: pick(), life: 0, max: rand(2200, 3600) });
+      }
+
+      function draw(dt) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        var i, m, g, tx, ty, rg;
+        for (i = meteors.length - 1; i >= 0; i--) {
+          m = meteors[i];
+          m.x += m.vx * (dt / 1000); m.y += m.vy * (dt / 1000); m.life += dt;
+          tx = m.x - m.vx * 0.14; ty = m.y - m.vy * 0.14;
+          g = ctx.createLinearGradient(tx, ty, m.x, m.y);
+          g.addColorStop(0, hexA(m.col, 0));
+          g.addColorStop(0.65, hexA(m.col, pal.streak * 0.5));
+          g.addColorStop(1, hexA(m.col, pal.streak));
+          ctx.strokeStyle = g; ctx.lineWidth = m.w; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(m.x, m.y); ctx.stroke();
+
+          rg = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.w * 4.5);
+          rg.addColorStop(0, pal.core || hexA(m.col, 0.85));
+          rg.addColorStop(0.35, hexA(m.col, pal.head));
+          rg.addColorStop(1, hexA(m.col, 0));
+          ctx.fillStyle = rg;
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.w * 4.5, 0, 6.283); ctx.fill();
+
+          if (Math.random() < 0.25) sparks.push({ x: m.x, y: m.y, vx: rand(-30, 30), vy: rand(-30, 30), life: 0, max: rand(300, 600), col: m.col });
+          if (m.life > m.max || m.x < -120 || m.x > W + 120 || m.y < -120 || m.y > H + 120) meteors.splice(i, 1);
+        }
+        for (i = sparks.length - 1; i >= 0; i--) {
+          var k = sparks[i];
+          k.x += k.vx * (dt / 1000); k.y += k.vy * (dt / 1000); k.vy += 26 * (dt / 1000); k.life += dt;
+          var al = 1 - k.life / k.max;
+          if (al <= 0) { sparks.splice(i, 1); continue; }
+          ctx.beginPath(); ctx.arc(k.x, k.y, 1.3 * al + 0.3, 0, 6.283);
+          ctx.fillStyle = hexA(k.col, al * 0.8); ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      function step(now) {
+        raf = 0;
+        var dt = Math.min(50, (now - last) || 16); last = now;
+        next -= dt;
+        var cap = W < 700 ? 9 : 16;
+        if (next <= 0 && meteors.length < cap) { spawnMeteor(false); next = rand(220, 760); }
+        draw(dt);
+        raf = requestAnimationFrame(step);
+      }
+      function start() { if (!reduce && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
+      function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+      resize(); syncPalette();
+      spawnMeteor(true); spawnMeteor(true); spawnMeteor(true);
+      if (reduce) { draw(16); } else { start(); }
+
+      window.addEventListener('resize', function () { resize(); if (reduce) draw(16); }, { passive: true });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+      new MutationObserver(syncPalette).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    })();
   </script>
 </body>
 </html>
