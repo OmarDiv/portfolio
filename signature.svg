@@ -1,23 +1,11 @@
-<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Omar Mohamed monogram">
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Omar Mohamed — code tag">
   <defs>
-    <linearGradient id="omSignatureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="omCodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#7aa8ff"/>
       <stop offset="100%" stop-color="#5fd6c2"/>
     </linearGradient>
   </defs>
-
-  <!-- hex frame -->
-  <polygon points="60,6 108,33 108,87 60,114 12,87 12,33"
-           fill="none" stroke="url(#omSignatureGrad)" stroke-width="3.5"
-           stroke-linejoin="round"/>
-
-  <!-- circuit-node ticks at two vertices -->
-  <circle cx="60" cy="6" r="4" fill="#7aa8ff"/>
-  <circle cx="60" cy="114" r="4" fill="#5fd6c2"/>
-
-  <!-- OM monogram -->
-  <text x="60" y="70" text-anchor="middle"
-        font-family="'JetBrains Mono', monospace"
-        font-size="40" font-weight="700" letter-spacing="-3"
-        fill="url(#omSignatureGrad)">OM</text>
+  <path d="M44 30 L20 60 L44 90" fill="none" stroke="url(#omCodeGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 26 L52 94" fill="none" stroke="url(#omCodeGrad)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M76 30 L100 60 L76 90" fill="none" stroke="url(#omCodeGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
